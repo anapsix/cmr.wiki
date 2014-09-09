@@ -73,8 +73,7 @@ cmr-grep --flags "-i"  --pattern "rock" --input "/mnt/gv0/user/hive/warehouse/mo
 ```
 
 # cget
-cget is wrapper around cmr specifically for querying json formatted time-series data. It provides a simplified interface to subset of the functionality that cmr provides. cget requires some specific configuration in order to function correctly. See [Configuration](Configu
-ration) for more information.
+cget is wrapper around cmr specifically for querying json formatted time-series data. It provides a simplified interface to subset of the functionality that cmr provides. cget requires some specific configuration in order to function correctly. See [Configuration](Configuration) for more information.
 
 The general form of a cget command is.
 
