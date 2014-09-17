@@ -1,11 +1,9 @@
 # Configuration
 Cmr is configured through a single ini configuration file located at */etc/cmr/config.ini*. After installation it is necessary to provide some additional information before CMR is usable.
 
-*basepath* must be configured, this path is intended to point at the mount point for the data warehouse. There are three important paths derived from *basepath*, *output_path*, *error_path*, and *bundle_path*. These locations are used by CMR during job execution, and must
- be accessible from all nodes.
+*basepath* must be configured, this path is intended to point at the mount point in which the data warehouse is located. *scratch_path* is derived from *basepath* and is intended to point at a location also within the mount where it is suitable to write intermediate data necessary for CMR to run jobs. There are three important paths derived from *scratch_path*, *output_path*, *error_path*, and *bundle_path*. These locations indicate where CMR should put its output, error, and bundles respectively during job execution, so that they are accessible from all nodes.
 
-The *scratch_path* is where temporary files critical for user jobs are placed. The path is user dependent, and to function correctly it is necessary for the user directories to be writable by users. There are two ways of addressing this, either the user directories must b
-e pre-created with the correct permissions (so that clients may write to them, they'll probably want to read from them too) or the directory immediately above to be world writable, in which case CMR clients will create the users directory. i.e. if the scratch path is *${b
+The *scratch_path* is where temporary files critical for user jobs are placed. By default this path is user dependent, and to function correctly it is necessary for the user directories to be writable by users. There are two ways of addressing this, either the user directories must be pre-created with the correct permissions (so that clients may write to them, they'll probably want to read from them too) or the directory immediately above to be world writable, in which case CMR clients will create the users directory. i.e. if the scratch path is *${b
 asepath}/user/${USER}/.scratch/cmr/${JOB_ID}* then *${basepath}/user/* should be world writable.
 
 If intending to use CMR in a multi-node environment the bind addresses *server_in*, *server_out*, *caster_in*, and *caster_out* must be configured as well by default they reference localhost. The cmr-worker, and cmr-clients will attempt to connect to these addresses so it
