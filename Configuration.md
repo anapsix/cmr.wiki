@@ -1,13 +1,31 @@
 # Configuration
 Cmr is configured through a single ini configuration file located at */etc/cmr/config.ini*. After installation it is necessary to provide some additional information before CMR is usable.
 
-*basepath* must be configured, this path is intended to point at the mount point in which the data warehouse is located. *scratch_path* is derived from *basepath* and is intended to point at a location also within the mount where it is suitable to write intermediate data necessary for CMR to run jobs. There are three important paths derived from *scratch_path*, *output_path*, *error_path*, and *bundle_path*. These locations indicate where CMR should put its output, error, and bundles respectively during job execution, so that they are accessible from all nodes.
+*basepath* must be configured, this path is intended to point at the mount point in which the data warehouse is located. *scratch_path* is derived from *basepath* and is intended to point at a location also within the mount where it is suitable to write intermediate data necessary for CMR to run jobs. There are three important paths derived from *scratch_path*, *output_path*, *error_path*, and *bundle_path*. These locations indicate where CMR should put its output, error, and bundles respectively during job execution, so it is important that they too are accessible from all nodes.
 
-The *scratch_path* is where temporary files critical for user jobs are placed. By default this path is user dependent, and to function correctly it is necessary for the user directories to be writable by users. There are two ways of addressing this, either the user directories must be pre-created with the correct permissions (so that clients may write to them, they'll probably want to read from them too) or the directory immediately above to be world writable, in which case CMR clients will create the users directory.
+For instance, if the clustered file system's mount point is /mnt/gv0 a valid configuration could look like this.
+```
+basepath=/mnt/gv0
+scratch_path=${basepath}/home/${USER}/.scratch/cmr/${JOB_ID}
+output_path=${scratch_path}/output
+error_path=${scratch_path}/error
+bundle_path=${scratch_path}/bundle
+```
+
+During job execution each path will be expanded. So if a user... octodata runs a job his set of paths might be as follows
+
+```
+basepath:      /mnt/gv0
+scratch_path:  /mnt/gv0/home/octodata/.scratch/cmr/06ab1fff-05f4-4ba3-877c-ff309abcb221
+output_path:   /mnt/gv0/home/octodata/.scratch/cmr/06ab1fff-05f4-4ba3-877c-ff309abcb221/output
+error_path:    /mnt/gv0/home/octodata/.scratch/cmr/06ab1fff-05f4-4ba3-877c-ff309abcb221/error
+bundle_path:   /mnt/gv0/home/octodata/.scratch/cmr/06ab1fff-05f4-4ba3-877c-ff309abcb221/bundle
+```
+
+As shown above by default the *scratch_path* is user dependent, and to function correctly it is necessary for each user directory to be writable by each individual user. There are two ways of addressing this, either the user directories must be pre-created with the correct permissions (so that clients may write to them, they'll probably want to read from them too) or the directory immediately above to be world writable, in which case CMR clients will create the users directory.
 i.e. if the scratch path is *${basepath}/home/${USER}/.scratch/cmr/${JOB_ID}* then *${basepath}/home/* should be world writable.
 
-If intending to use CMR in a multi-node environment the bind addresses *server_in*, *server_out*, *caster_in*, and *caster_out* must be configured as well by default they reference localhost. The cmr-worker, and cmr-clients will attempt to connect to these addresses so it
- is important that the same addresses are configured on all nodes in a CMR installation.
+If intending to use CMR in a multi-node environment the bind addresses *server_in*, *server_out*, *caster_in*, and *caster_out* must be configured as well by default they reference localhost. The cmr-worker, and cmr-clients will attempt to connect to these addresses so it is important that the same addresses are configured on all nodes in a CMR installation.
 
 # Running CMR
 
